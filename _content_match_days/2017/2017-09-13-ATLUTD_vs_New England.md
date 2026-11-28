@@ -7,7 +7,6 @@ layout: page_match_day
 title:       "Atlanta United Makes MLS History With 7-0 Win Over New England"
 subheadline: "Two red cards, two penalties, and not a single New England shot"
 teaser:      "Josef Martínez scores a first-half hat trick as Atlanta dismantles a nine-man New England Revolution at Mercedes-Benz Stadium."
-#date: 2026-11-28 06:56:30 -0400
 
 author: VIPs
 
@@ -95,6 +94,6 @@ Even while leading 4-0 at halftime, Atlanta continued to press for more.  New En
 
 González Pírez's first-half yellow card means he will miss Saturday's match through suspension.  Larentowicz is a potential replacement at center back, but he was also one yellow card away from suspension.  Taking him off in the 61st minute ensured he would be available against Orlando.
 
-Martínez's hat trick brings his tally to 13 goals in just 12 appearances this season.  Having missed a significant portion of Atlanta's inaugural campaign through injury, the Venezuelan is producing goals at a remarkable rate.  If this keeps up, his partnership with Almirón will be an attacking threat that few teams in MLS will be able to stop.
+Martínez's hat trick brings his tally to 13 goals in just 13 appearances this season.  Having missed a significant portion of Atlanta's inaugural campaign through injury, the Venezuelan is producing goals at a remarkable rate.  If this keeps up, his partnership with Almirón will be an attacking threat that few teams in MLS will be able to stop.
 
 Atlanta now sits fifth in the Eastern Conference with 42 points from 26 matches and remains unbeaten in its last eight home matches.  With games in hand, Atlanta is in a strong position to secure a playoff berth in its inaugural season.
