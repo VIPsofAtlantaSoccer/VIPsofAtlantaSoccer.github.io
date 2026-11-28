@@ -1,0 +1,596 @@
+{
+    "title": "Starting Lineups",
+    "display_mode": "dual",
+    "focus_team": "home",
+    "match": {
+        "match_id": null,
+        "slug": "atlvsorl-09-16-2017",
+        "date": "2017-09-16",
+        "competition": "Major League Soccer - Regular Season",
+        "match_day": 28,
+        "home_team": "Atlanta United",
+        "away_team": "Orlando City",
+        "home_team_id": "MLS-CLU-00000A",
+        "away_team_id": null,
+        "venue": "Mercedes-Benz Stadium",
+        "venue_city": "Atlanta, GA"
+    },
+    "teams": {
+        "home": {
+            "team_id": "MLS-CLU-00000A",
+            "label": "Atlanta United",
+            "short_name": "Atlanta United",
+            "abbreviation": "",
+            "formation": "4-2-3-1",
+            "starters": [
+                {
+                    "number": 1,
+                    "name": "Brad Guzan",
+                    "short_name": "B. Guzan",
+                    "player_id": "MLS-OBJ-000001",
+                    "role": "GK",
+                    "role_group": "GK",
+                    "events": []
+                },
+                {
+                    "number": 16,
+                    "name": "Chris McCann",
+                    "short_name": "C. McCann",
+                    "player_id": "MLS-OBJ-0003SA",
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 18,
+                    "name": "Jeff Larentowicz",
+                    "short_name": "J. Larentowicz",
+                    "player_id": "MLS-OBJ-0003JQ",
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 3,
+                    "name": "Michael Parkhurst",
+                    "short_name": "M. Parkhurst",
+                    "player_id": "MLS-OBJ-0003NP",
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": [],
+                    "captain": true
+                },
+                {
+                    "number": 26,
+                    "name": "Anton Walkes",
+                    "short_name": "A. Walkes",
+                    "player_id": "MLS-OBJ-000034",
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_off",
+                            "minute": "81",
+                            "period": "secondHalf",
+                            "role": "substitution_off",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ],
+                    "came_off": {
+                        "minute": "81",
+                        "for": "Tyrone Mears",
+                        "player_id": null
+                    }
+                },
+                {
+                    "number": 24,
+                    "name": "Julian Gressel",
+                    "short_name": "J. Gressel",
+                    "player_id": "MLS-OBJ-0000OR",
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_off",
+                            "minute": "71",
+                            "period": "secondHalf",
+                            "role": "substitution_off",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ],
+                    "came_off": {
+                        "minute": "71",
+                        "for": "Kevin Kratz",
+                        "player_id": "MLS-OBJ-0003NT"
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "Carlos Carmona",
+                    "short_name": "C. Carmona",
+                    "player_id": "MLS-OBJ-0003Z6",
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": []
+                },
+                {
+                    "number": 11,
+                    "name": "Yamil Asad",
+                    "short_name": "Y. Asad",
+                    "player_id": "MLS-OBJ-0000UI",
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_off",
+                            "minute": "88",
+                            "period": "secondHalf",
+                            "role": "substitution_off",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ],
+                    "came_off": {
+                        "minute": "88",
+                        "for": "Mikey Ambrose",
+                        "player_id": null
+                    }
+                },
+                {
+                    "number": 10,
+                    "name": "Miguel Almirón",
+                    "short_name": "M. Almirón",
+                    "player_id": "MLS-OBJ-0003T9",
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": []
+                },
+                {
+                    "number": 15,
+                    "name": "Héctor Villalba",
+                    "short_name": "H. Villalba",
+                    "player_id": "MLS-OBJ-0003NV",
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": []
+                },
+                {
+                    "number": 7,
+                    "name": "Josef Martínez",
+                    "short_name": "J. Martínez",
+                    "player_id": "MLS-OBJ-00000X",
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "36",
+                            "period": "firstHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        },
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "55",
+                            "period": "secondHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        },
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "69",
+                            "period": "secondHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        }
+                    ]
+                }
+            ],
+            "subs": [
+                {
+                    "event_id": null,
+                    "minute": "71",
+                    "player_on_id": "MLS-OBJ-0003NT",
+                    "player_on": "Kevin Kratz",
+                    "player_off_id": "MLS-OBJ-0000OR",
+                    "player_off": "Julian Gressel",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_on",
+                            "minute": "71",
+                            "period": "secondHalf",
+                            "role": "substitution_on",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ]
+                },
+                {
+                    "event_id": null,
+                    "minute": "81",
+                    "player_on_id": null,
+                    "player_on": "Tyrone Mears",
+                    "player_off_id": "MLS-OBJ-000034",
+                    "player_off": "Anton Walkes",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_on",
+                            "minute": "81",
+                            "period": "secondHalf",
+                            "role": "substitution_on",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ]
+                },
+                {
+                    "event_id": null,
+                    "minute": "88",
+                    "player_on_id": null,
+                    "player_on": "Mikey Ambrose",
+                    "player_off_id": "MLS-OBJ-0000UI",
+                    "player_off": "Yamil Asad",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_on",
+                            "minute": "88",
+                            "period": "secondHalf",
+                            "role": "substitution_on",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ]
+                }
+            ],
+            "unused": [
+                {
+                    "number": 32,
+                    "name": "Kyle Reynish",
+                    "short_name": "K. Reynish",
+                    "player_id": "MLS-OBJ-00044E",
+                    "role": "GK",
+                    "role_group": "GK",
+                    "events": []
+                },
+                {
+                    "number": 9,
+                    "name": "Kenwyne Jones",
+                    "short_name": "K. Jones",
+                    "player_id": null,
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": []
+                },
+                {
+                    "number": 29,
+                    "name": "Jacob Peterson",
+                    "short_name": "J. Peterson",
+                    "player_id": "MLS-OBJ-0003Z9",
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": []
+                },
+                {
+                    "number": 19,
+                    "name": "Brandon Vázquez",
+                    "short_name": "B. Vázquez",
+                    "player_id": "MLS-OBJ-00008C",
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": []
+                }
+            ],
+            "unavailable": [
+                {
+                    "name": "Leandro González Pírez",
+                    "reason": "Yellow card accumulation suspension"
+                },
+                {
+                    "name": "Greg Garza",
+                    "reason": "Left hamstring injury"
+                }
+            ],
+            "questionable": []
+        },
+        "away": {
+            "team_id": null,
+            "label": "Orlando City",
+            "short_name": "Orlando City",
+            "abbreviation": "",
+            "formation": "4-3-1-2",
+            "starters": [
+                {
+                    "number": 1,
+                    "name": "Joe Bendik",
+                    "short_name": "J. Bendik",
+                    "player_id": null,
+                    "role": "GK",
+                    "role_group": "GK",
+                    "events": []
+                },
+                {
+                    "number": 25,
+                    "name": "Donny Toia",
+                    "short_name": "D. Toia",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 2,
+                    "name": "Jonathan Spector",
+                    "short_name": "J. Spector",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_off",
+                            "minute": "59",
+                            "period": "secondHalf",
+                            "role": "substitution_off",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ],
+                    "came_off": {
+                        "minute": "59",
+                        "for": "Léo Pereira",
+                        "player_id": null
+                    }
+                },
+                {
+                    "number": 29,
+                    "name": "Tommy Redding",
+                    "short_name": "T. Redding",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 21,
+                    "name": "Scott Sutter",
+                    "short_name": "S. Sutter",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 19,
+                    "name": "Yoshimar Yotún",
+                    "short_name": "Y. Yotún",
+                    "player_id": null,
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": []
+                },
+                {
+                    "number": 15,
+                    "name": "Dillon Powers",
+                    "short_name": "D. Powers",
+                    "player_id": null,
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_off",
+                            "minute": "73",
+                            "period": "secondHalf",
+                            "role": "substitution_off",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ],
+                    "came_off": {
+                        "minute": "73",
+                        "for": "Carlos Rivas",
+                        "player_id": null
+                    }
+                },
+                {
+                    "number": 23,
+                    "name": "Antonio Nocerino",
+                    "short_name": "A. Nocerino",
+                    "player_id": null,
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": [],
+                    "captain": true
+                },
+                {
+                    "number": 14,
+                    "name": "Giles Barnes",
+                    "short_name": "G. Barnes",
+                    "player_id": null,
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": []
+                },
+                {
+                    "number": 9,
+                    "name": "Cyle Larin",
+                    "short_name": "C. Larin",
+                    "player_id": null,
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "58",
+                            "period": "secondHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        }
+                    ]
+                },
+                {
+                    "number": 18,
+                    "name": "Dom Dwyer",
+                    "short_name": "D. Dwyer",
+                    "player_id": null,
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "10",
+                            "period": "firstHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        },
+                        {
+                            "event_id": null,
+                            "type": "goal",
+                            "minute": "39",
+                            "period": "firstHalf",
+                            "role": "scorer",
+                            "source_type": "shot_at_goals",
+                            "source_sub_type": "goals"
+                        }
+                    ]
+                }
+            ],
+            "subs": [
+                {
+                    "event_id": null,
+                    "minute": "59",
+                    "player_on_id": null,
+                    "player_on": "Léo Pereira",
+                    "player_off_id": null,
+                    "player_off": "Jonathan Spector",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_on",
+                            "minute": "59",
+                            "period": "secondHalf",
+                            "role": "substitution_on",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ]
+                },
+                {
+                    "event_id": null,
+                    "minute": "73",
+                    "player_on_id": null,
+                    "player_on": "Carlos Rivas",
+                    "player_off_id": null,
+                    "player_off": "Dillon Powers",
+                    "events": [
+                        {
+                            "event_id": null,
+                            "type": "substitution_on",
+                            "minute": "73",
+                            "period": "secondHalf",
+                            "role": "substitution_on",
+                            "source_type": "substitutions",
+                            "source_sub_type": ""
+                        }
+                    ]
+                }
+            ],
+            "unused": [
+                {
+                    "number": 36,
+                    "name": "Earl Edwards Jr.",
+                    "short_name": "E. Edwards Jr.",
+                    "player_id": null,
+                    "role": "GK",
+                    "role_group": "GK",
+                    "events": []
+                },
+                {
+                    "number": 27,
+                    "name": "Rafael Ramos",
+                    "short_name": "R. Ramos",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 94,
+                    "name": "PC",
+                    "short_name": "PC",
+                    "player_id": null,
+                    "role": "defense",
+                    "role_group": "DEF",
+                    "events": []
+                },
+                {
+                    "number": 16,
+                    "name": "Tony Rocha",
+                    "short_name": "T. Rocha",
+                    "player_id": null,
+                    "role": "midfield",
+                    "role_group": "MID",
+                    "events": []
+                },
+                {
+                    "number": 13,
+                    "name": "Hadji Barry",
+                    "short_name": "H. Barry",
+                    "player_id": null,
+                    "role": "offense",
+                    "role_group": "FWD",
+                    "events": []
+                }
+            ],
+            "unavailable": [
+                {
+                    "name": "Kaká",
+                    "reason": "Yellow card accumulation suspension"
+                },
+                {
+                    "name": "Seb Hines",
+                    "reason": "Red card suspension"
+                },
+                {
+                    "name": "Servando Carrasco",
+                    "reason": "Red card suspension"
+                },
+                {
+                    "name": "José Aja",
+                    "reason": "Yellow card accumulation suspension"
+                },
+                {
+                    "name": "Will Johnson",
+                    "reason": "League suspension"
+                },
+                {
+                    "name": "Josh Saunders",
+                    "reason": "Neck injury"
+                },
+                {
+                    "name": "Richie Laryea",
+                    "reason": "Hamstring injury"
+                }
+            ],
+            "questionable": []
+        }
+    }
+}

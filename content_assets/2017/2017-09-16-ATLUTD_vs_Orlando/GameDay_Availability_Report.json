@@ -1,0 +1,84 @@
+{
+    "title": "GameDay Availability Report",
+    "match": {
+        "match_id": null,
+        "slug": "atlvsorl-09-16-2017",
+        "date": "2017-09-16",
+        "competition": "Major League Soccer - Regular Season",
+        "match_day": 28,
+        "home_team": "Atlanta United",
+        "away_team": "Orlando City",
+        "home_team_id": "MLS-CLU-00000A",
+        "away_team_id": null,
+        "venue": "Mercedes-Benz Stadium",
+        "venue_city": "Atlanta, GA"
+    },
+    "notes": "Manually update teams.home/away unavailable and questionable lists as needed. Leave arrays empty if there are no known players.",
+    "example": {
+        "unavailable": [
+            {
+                "name": "Example Player",
+                "reason": "Example Reason"
+            }
+        ],
+        "questionable": [
+            {
+                "name": "Example Player",
+                "reason": "Example Reason"
+            }
+        ]
+    },
+    "teams": {
+        "home": {
+            "team_id": "MLS-CLU-00000A",
+            "team": "Atlanta United",
+            "unavailable": [
+                {
+                    "name": "Leandro González Pírez",
+                    "reason": "Yellow card accumulation"
+                }
+            ],
+            "questionable": [
+                {
+                    "name": "Greg Garza",
+                    "reason": "Left hamstring injury"
+                }
+            ]
+        },
+        "away": {
+            "team_id": null,
+            "team": "Orlando City",
+            "unavailable": [
+                {
+                    "name": "Kaká",
+                    "reason": "Yellow card accumulation"
+                },
+                {
+                    "name": "Seb Hines",
+                    "reason": "Red card "
+                },
+                {
+                    "name": "Servando Carrasco",
+                    "reason": "Red card"
+                },
+                {
+                    "name": "José Aja",
+                    "reason": "Yellow card accumulation"
+                },
+                {
+                    "name": "Will Johnson",
+                    "reason": "League "
+                },
+                {
+                    "name": "Josh Saunders",
+                    "reason": "Neck injury"
+                },
+                {
+                    "name": "Richie Laryea",
+                    "reason": "Hamstring injury"
+                }
+            ],
+            "questionable": []
+        }
+    }
+}
