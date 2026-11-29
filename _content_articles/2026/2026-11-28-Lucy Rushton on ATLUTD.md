@@ -116,4 +116,11 @@ Atlanta United reached the playoffs in its first season.  It won MLS Cup in its 
 
 Now, Rushton is trying to do it again, this time in Columbus.
 
+
+{% include Article_Link.html
+  file="2026-11-29-Lucy Rushton on NWSL.md"
+    section_header=""
+    section_header_description=""
+%}
+
 *Thank you to Lucy Rushton for her time, and to Rob McBurnett and the Columbus NWSL communications staff for making this conversation happen.*
