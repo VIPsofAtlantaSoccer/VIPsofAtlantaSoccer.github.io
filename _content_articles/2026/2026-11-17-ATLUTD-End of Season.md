@@ -34,7 +34,7 @@ Tristan Muyumba was out on the training pitch Tuesday morning.  His contract exp
 
 Mauricio Culebro looked at ease.  Chris Henderson did not.
 
-Culebro announced a reorganization of the sporting department.  Then Doug Roberson of *SoccerByDoug* asked the first question included, "To be blunt, why was Chris not also held accountable for this season?"  Henderson stared him down.
+Culebro announced a reorganization of the sporting department.  Then Doug Roberson of *Soccer With Doug* asked the first question included, "To be blunt, why was Chris not also held accountable for this season?"  Henderson stared him down.
 
 When it was over, Culebro walked around the room shaking hands.  Henderson left.
 
