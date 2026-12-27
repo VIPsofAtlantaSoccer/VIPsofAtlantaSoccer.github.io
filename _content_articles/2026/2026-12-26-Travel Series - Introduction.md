@@ -61,13 +61,13 @@ While my son trained, I watched the coaches and paid attention to the academies,
     section_header_description="New articles from the trip will be added here as they are published."
 %}
 
-{% comment %}
-
 {% include Article_Link.html
     file="2026-12-27-Travel Series - West Ham United.md"
     section_header=""
     section_header_description=""
 %}
+
+{% comment %}
 
 {% include Article_Link.html
   file="2026-12-28-Travel Series - St George.md"
