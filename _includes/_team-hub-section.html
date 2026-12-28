@@ -1,0 +1,73 @@
+{% comment %}
+    One team hub section of home cards.  Hidden when it has no items.
+
+    Section_ID, Title, Featured_Label, Items, Team_ID, Team_Class_ID,
+    Team_Display, Limit
+
+    The first item shows as a featured card; the rest as home cards.
+{% endcomment %}
+
+{% if include.Items.size > 0 %}
+
+    <section id="{{ include.Section_ID }}" class="team-hub-section" role="tabpanel" data-tab="{{ include.Section_ID }}">
+
+        <div class="team-hub-section-heading">
+            {% include section-heading.html title=include.Title top_class="t30" %}
+        </div>
+
+        {% if include.Section_ID == "match-days" %}
+            {% assign Section_Search_Type = "match-days" %}
+        {% else %}
+            {% assign Section_Search_Type = "articles" %}
+        {% endif %}
+
+        {% capture Section_List_ID %}{{ include.Section_ID }}-list{% endcapture %}
+        {% capture Section_List_Selector %}#{{ Section_List_ID }}{% endcapture %}
+
+        {% include _content-search-filters.html
+            Type=Section_Search_Type
+            Prefix=include.Section_ID
+            List=Section_List_Selector
+            Rows=".team-hub-row"
+        %}
+
+        {% assign Section_Featured = include.Items | first %}
+
+        <div id="{{ Section_List_ID }}" class="team-hub-list">
+
+        <div class="team-hub-featured team-hub-row b30" {% include _content-search-data.html Post=Section_Featured %}>
+            {% include _frontpage-team-highlight.html
+                Team=include.Team_Display
+                Label=include.Featured_Label
+                Team_ID=include.Team_Class_ID
+                Post=Section_Featured
+                Hide_Hub_Link=true
+                Show_Excerpt=true
+            %}
+        </div>
+
+        {% for Item in include.Items offset:1 %}
+            <div class="team-hub-item team-hub-row{% if forloop.index > include.Limit %} team-hub-extra{% endif %}" {% include _content-search-data.html Post=Item %}>
+                {% include _home-card.html
+                    Post=Item
+                    Team_ID=include.Team_ID
+                %}
+            </div>
+        {% endfor %}
+
+        {% assign Section_Rest = include.Items.size | minus: 1 %}
+        {% if Section_Rest > include.Limit %}
+            <div class="team-hub-toggle-wrap" hidden>
+                <button type="button" class="team-hub-toggle"
+                        data-more="See all {{ include.Team_Display }} {{ include.Title | downcase }} ▼"
+                        data-less="Show fewer ▲">
+                    See all {{ include.Team_Display }} {{ include.Title | downcase }} ▼
+                </button>
+            </div>
+        {% endif %}
+
+        </div>
+
+    </section>
+
+{% endif %}

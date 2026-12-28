@@ -1,0 +1,87 @@
+{% comment %}
+    Team hub page: featured newest item, section links, then sections.
+
+    Team_ID:
+        The team's ID from _data/Team_Names.json (e.g. "ATLUTD").
+
+    Tabs sit at the top.  Each section opens with its newest item as a
+    featured card, then lists the next 5.  The rest are revealed by
+    "See all" (assets/js/Team_Hub.js).  Without JavaScript, all show.
+{% endcomment %}
+
+{% assign Hub_Team = site.data.Team_Names | where: "ID", include.Team_ID | first %}
+{% assign Hub_Team_Class = Hub_Team.ID | downcase | replace: "_", "-" %}
+{% assign Hub_Limit = 5 %}
+
+{%- if jekyll.environment == "production" -%}
+    {%- assign Hub_Source_Articles = site.content_articles | where_exp: "item", "item.published != false" -%}
+    {%- assign Hub_Source_Match_Days = site.content_match_days | where_exp: "item", "item.published != false" -%}
+{%- else -%}
+    {%- assign Hub_Source_Articles = site.content_articles -%}
+    {%- assign Hub_Source_Match_Days = site.content_match_days -%}
+{%- endif -%}
+
+{% comment %} Keep items in any of the team's categories. {% endcomment %}
+
+{% assign Hub_Articles = "" | split: "" %}
+{% for Item in Hub_Source_Articles %}
+    {% for Team_Category in Hub_Team.Categories %}
+        {% if Item.categories contains Team_Category %}
+            {% assign Hub_Articles = Hub_Articles | push: Item %}
+            {% break %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
+
+{% assign Hub_Match_Days = "" | split: "" %}
+{% for Item in Hub_Source_Match_Days %}
+    {% for Team_Category in Hub_Team.Categories %}
+        {% if Item.categories contains Team_Category %}
+            {% assign Hub_Match_Days = Hub_Match_Days | push: Item %}
+            {% break %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
+
+{% assign Hub_Articles = Hub_Articles | sort: "date" | reverse %}
+{% assign Hub_Match_Days = Hub_Match_Days | sort: "date" | reverse %}
+
+
+<div class="team-hub team-hub-{{ Hub_Team_Class }}">
+
+    {% comment %} Tabs are shown by Team_Hub.js.  Without JavaScript, sections stack. {% endcomment %}
+    <div class="team-hub-tabs" role="tablist" hidden>
+        {% if Hub_Articles.size > 0 %}
+            <button type="button" class="team-hub-tab" role="tab" data-tab="articles">Articles ({{ Hub_Articles.size }})</button>
+        {% endif %}
+        {% if Hub_Match_Days.size > 0 %}
+            <button type="button" class="team-hub-tab" role="tab" data-tab="match-days">Match Days ({{ Hub_Match_Days.size }})</button>
+        {% endif %}
+    </div>
+
+    {% include _team-hub-section.html
+        Section_ID="articles"
+        Featured_Label="Featured Article"
+        Title="Articles"
+        Items=Hub_Articles
+        Team_ID=Hub_Team_Class
+        Team_Class_ID=Hub_Team.ID
+        Team_Display=Hub_Team.Display
+        Limit=Hub_Limit
+    %}
+
+    {% include _team-hub-section.html
+        Section_ID="match-days"
+        Featured_Label="Featured Match Day"
+        Title="Match Days"
+        Items=Hub_Match_Days
+        Team_ID=Hub_Team_Class
+        Team_Class_ID=Hub_Team.ID
+        Team_Display=Hub_Team.Display
+        Limit=Hub_Limit
+    %}
+
+</div>
+
+<script src="{{ '/assets/js/Content_Search.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/Team_Hub.js' | relative_url }}"></script>

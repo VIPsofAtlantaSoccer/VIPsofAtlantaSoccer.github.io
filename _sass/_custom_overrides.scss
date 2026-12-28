@@ -3111,7 +3111,8 @@ article h2 {
 // VIPs - Articles List Filters (match Queue controls)
 // ###########################################################################
 
-.Articles-controls {
+// Shared filter bar (Content_Search.js): Articles, Match Days, team hubs
+.Content-Search-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -3119,16 +3120,54 @@ article h2 {
     align-items: flex-end;
 }
 
-.Articles-controls label {
+.Content-Search-controls label {
     font-size: 0.9rem;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-.Articles-controls select,
-.Articles-controls input {
+.Content-Search-controls select,
+.Content-Search-controls input {
     padding: 0.35rem 0.5rem;
+}
+
+/* Search label grows */
+.Content-Search-controls .Content-Search-text-label {
+    flex: 1 1 320px;
+}
+
+/* Keep Search input + Clear on one line */
+.Content-Search-group {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* Let input take remaining space */
+.Content-Search-group input {
+    flex: 1 1 auto;
+    min-width: 320px;
+}
+
+/* Clear button - subtle, secondary */
+.Content-Search-clear {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 4px;
+
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    color: #444;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.Content-Search-clear:hover {
+    background: rgba(0, 0, 0, 0.08);
 }
 
 .Articles-summary {
@@ -3153,127 +3192,6 @@ article h2 {
 
 .Articles-small {
     font-size: 0.9rem;
-}
-
-/* Search label grows */
-.Articles-controls label[ for="Filter_Search"] {
-    flex: 1 1 320px;
-}
-
-
-
-/* Clear button – subtle, secondary */
-.Articles-clear {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    border-radius: 4px;
-
-    background: rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    color: #444;
-
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.Articles-clear:hover {
-    background: rgba(0, 0, 0, 0.08);
-}
-
-/* Keep Search input + Clear on one line */
-.Articles-search-group {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-    width: 100%;
-}
-
-/* Let input take remaining space */
-.Articles-search-group #Filter_Search {
-    flex: 1 1 auto;
-    min-width: 320px;
-    /* bump if you want */
-}
-
-/* Keep Search input + Clear on one line */
-.Articles-search-group {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-    width: 100%;
-}
-
-/* Let input take remaining space */
-.Articles-search-group #Filter_Search {
-    flex: 1 1 auto;
-    min-width: 320px;  /* bump if you want */
-}
-
-
-// ###########################################################################
-// VIPs - Match Day Filters
-// ###########################################################################
-
-.MatchDay-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1rem 0;
-    align-items: flex-end;
-}
-
-.MatchDay-controls label {
-    font-size: 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.MatchDay-controls select,
-.MatchDay-controls input {
-    padding: 0.35rem 0.5rem;
-}
-
-.MatchDay-controls label[ for="MatchDay_Filter_Search"] {
-    flex: 1 1 520px;
-}
-
-/* Search input + Clear button */
-.MatchDay-search-group {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-    width: 100%;
-}
-
-.MatchDay-search-group #MatchDay_Filter_Search {
-    flex: 1 1 auto;
-    min-width: 320px;
-}
-
-/* Clear button */
-.MatchDay-clear {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    border-radius: 4px;
-
-    background: rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    color: #444;
-
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.MatchDay-clear:hover {
-    background: rgba(0, 0, 0, 0.08);
-}
-
-.MatchDay-clear:disabled {
-    opacity: 0.45;
-    cursor: default;
 }
 
 
@@ -4601,7 +4519,34 @@ h3 + .PlayerImpressionGroup {
 
 .frontpage-team-highlight {
     display: flex;
+    flex-direction: column;
     min-width: 0;
+
+    background: $white;
+    border: 4px solid transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.frontpage-team-highlight:hover {
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+}
+
+.frontpage-team-highlight-link {
+    flex: 1 1 auto;
+}
+
+.frontpage-team-highlight-hub-link {
+    display: block;
+    padding: 0.55rem 0.9rem;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+
+    color: $white !important;
 }
 
 .frontpage-team-highlight-link {
@@ -4610,11 +4555,7 @@ h3 + .PlayerImpressionGroup {
 
     width: 100%;
 
-    background: $white;
-    border: 4px solid transparent;
     border-radius: 0;
-
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 
     overflow: hidden;
     text-decoration: none !important;
@@ -4622,7 +4563,6 @@ h3 + .PlayerImpressionGroup {
 
 .frontpage-team-highlight-link:hover {
     text-decoration: none !important;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
 }
 
 .frontpage-team-highlight-image-wrap {
@@ -4667,7 +4607,9 @@ h3 + .PlayerImpressionGroup {
     text-transform: uppercase;
     text-align: center;
 
-    color: $white;
+    color: $white !important;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
 
     position: static;
 }
@@ -4693,6 +4635,16 @@ h3 + .PlayerImpressionGroup {
 }
 
 
+.frontpage-team-highlight-excerpt {
+    margin: 0;
+    padding: 0 1rem 1rem;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #444444;
+}
+
+
 /* ATLUTD */
 .frontpage-team-highlight-atlutd .frontpage-team-highlight-image-wrap {
     background: transparentize($Team_Color_ATLUTD, 0.90);
@@ -4704,6 +4656,10 @@ h3 + .PlayerImpressionGroup {
 
 .frontpage-team-highlight-atlutd .frontpage-team-highlight-content {
     background: transparentize($Team_Color_ATLUTD, 0.90);
+}
+
+.frontpage-team-highlight-atlutd .frontpage-team-highlight-hub-link {
+    background: transparentize($Team_Color_ATLUTD, 0.20);
 }
 
 
@@ -4720,6 +4676,10 @@ h3 + .PlayerImpressionGroup {
     background: transparentize($Team_Color_ATLUTD2, 0.90);
 }
 
+.frontpage-team-highlight-atlutd2 .frontpage-team-highlight-hub-link {
+    background: transparentize($Team_Color_ATLUTD2, 0.20);
+}
+
 
 /* Atlanta NWSL */
 .frontpage-team-highlight-atlanta-nwsl .frontpage-team-highlight-image-wrap {
@@ -4732,6 +4692,10 @@ h3 + .PlayerImpressionGroup {
 
 .frontpage-team-highlight-atlanta-nwsl .frontpage-team-highlight-content {
     background: transparentize($Team_Color_NWSL, 0.90);
+}
+
+.frontpage-team-highlight-atlanta-nwsl .frontpage-team-highlight-hub-link {
+    background: transparentize($Team_Color_NWSL, 0.20);
 }
 
 /* Atlanta NWSL 2 */
@@ -4747,6 +4711,22 @@ h3 + .PlayerImpressionGroup {
     background: transparentize($Team_Color_NWSL2, 0.90);
 }
 
+.frontpage-team-highlight-atlanta-nwsl2 .frontpage-team-highlight-hub-link {
+    background: transparentize($Team_Color_NWSL2, 0.20);
+}
+
+
+/* Team hub featured card: larger image (not on phones) */
+@media (min-width: 641px) {
+
+    .team-hub-featured .frontpage-team-highlight-image-wrap {
+        min-height: 440px;
+    }
+
+    .team-hub-featured .frontpage-team-highlight-image {
+        max-height: 440px;
+    }
+}
 
 /* Mobile */
 @media (max-width: 900px) {
@@ -5145,4 +5125,87 @@ h3 + .PlayerImpressionGroup {
 .vip-button-more.post-nav-article.post-nav-atlanta-nwsl2:hover,
 .vip-button-more.post-nav-article.post-nav-atlanta-nwsl2:focus {
     background: transparentize($Team_Color_NWSL2, 0.80);
+}
+
+// ###########################################################################
+// Team Hub
+// ###########################################################################
+
+.team-hub-section.is-collapsed .team-hub-extra {
+    display: none;
+}
+
+/* While filtering, show every match and hide "See all" */
+.team-hub-section.is-collapsed .team-hub-list[data-search-active] .team-hub-extra {
+    display: block;
+}
+
+.team-hub-list[data-search-active] .team-hub-toggle-wrap {
+    display: none !important;
+}
+
+.team-hub-toggle-wrap {
+    text-align: center;
+    margin: 1rem 0 2rem;
+}
+
+.team-hub-toggle {
+    padding: 0.6rem 1.4rem;
+    border: 2px solid $grey-10;
+    background: $white;
+
+    font-weight: 700;
+    color: $grey-10;
+    cursor: pointer;
+}
+
+/* Padding (not margin) so the gap above the tabs cannot collapse away */
+.team-hub {
+    padding-top: 1.5rem;
+}
+
+.team-hub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    margin: 0 0 1.5rem;
+}
+
+.team-hub-tab {
+    margin: 0;
+    padding: 0.7rem 1.4rem;
+    border: 0;
+    background: #eeeeee;
+
+    font-weight: 700;
+    color: #333333;
+    cursor: pointer;
+}
+
+.team-hub-tab.is-active {
+    background: $grey-10;
+    color: $white;
+}
+
+/* With tabs, the tab names replace the section headings */
+.team-hub.has-tabs .team-hub-section-heading {
+    display: none;
+}
+
+/* Team colors */
+@each $Hub_Class, $Hub_Color in (
+    "atlutd": $Team_Color_ATLUTD,
+    "atlutd2": $Team_Color_ATLUTD2,
+    "atlanta-nwsl": $Team_Color_NWSL,
+    "atlanta-nwsl2": $Team_Color_NWSL2
+) {
+    .team-hub-#{$Hub_Class} .team-hub-tab.is-active {
+        background: $Hub_Color;
+    }
+
+    .team-hub-#{$Hub_Class} .team-hub-toggle {
+        border-color: $Hub_Color;
+        color: $Hub_Color;
+    }
 }

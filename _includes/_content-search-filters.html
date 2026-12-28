@@ -1,0 +1,91 @@
+{% comment %}
+    Filter bar for Content_Search.js.  Used by the Articles page, the Match
+    Days page, and each team hub tab.
+
+    Type:
+        "articles"   - Category, Author, Year, Search
+        "match-days" - Opponent, Location, Author, Year, Search
+
+    Prefix:
+        Makes the element IDs unique when a page has more than one bar.
+
+    List:
+        CSS selector of the element that holds the rows to filter.
+
+    Rows:
+        CSS selector of each row inside List.  Rows carry the data-*
+        attributes written by _content-search-data.html.
+{% endcomment %}
+
+{% assign CS_Prefix = include.Prefix | default: "Content_Search" %}
+
+<div class="Content-Search"
+     data-search-list="{{ include.List }}"
+     data-search-rows="{{ include.Rows }}">
+
+    <div class="Content-Search-controls">
+
+        {% if include.Type == "match-days" %}
+
+            {% comment %}
+                Opponent and Location are off until every match day has
+                opponent_id and location in its front matter (only 25 of 132 do).
+                Partial results would be misleading.  Remove this comment to restore.
+
+            <label for="{{ CS_Prefix }}_Opponent">
+                Opponent
+                <select id="{{ CS_Prefix }}_Opponent" data-search-field="opponentName">
+                    <option value="">All</option>
+                </select>
+            </label>
+
+            <label for="{{ CS_Prefix }}_Location">
+                Location
+                <select id="{{ CS_Prefix }}_Location" data-search-field="location" data-search-static>
+                    <option value="">All</option>
+                    <option value="Home">Home</option>
+                    <option value="Away">Away</option>
+                    <option value="Neutral">Neutral</option>
+                </select>
+            </label>
+            {% endcomment %}
+
+        {% else %}
+
+            <label for="{{ CS_Prefix }}_Category">
+                Category
+                <select id="{{ CS_Prefix }}_Category" data-search-field="categories" data-search-multiple>
+                    <option value="">All</option>
+                </select>
+            </label>
+
+        {% endif %}
+
+        <label for="{{ CS_Prefix }}_Author">
+            Author
+            <select id="{{ CS_Prefix }}_Author" data-search-field="author">
+                <option value="">All</option>
+            </select>
+        </label>
+
+        <label for="{{ CS_Prefix }}_Year">
+            Year
+            <select id="{{ CS_Prefix }}_Year" data-search-field="year" data-search-sort="newest">
+                <option value="">All</option>
+            </select>
+        </label>
+
+        <label for="{{ CS_Prefix }}_Text" class="Content-Search-text-label">
+            Search
+            <div class="Content-Search-group">
+                {% if include.Type == "match-days" %}
+                    <input id="{{ CS_Prefix }}_Text" type="text" data-search-text placeholder="Search all matchday articles..." />
+                {% else %}
+                    <input id="{{ CS_Prefix }}_Text" type="text" data-search-text placeholder="Search article text..." />
+                {% endif %}
+                <button type="button" class="Content-Search-clear" data-search-clear>Clear</button>
+            </div>
+        </label>
+
+    </div>
+</div>

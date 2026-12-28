@@ -1,0 +1,29 @@
+{% comment %}
+    Card excerpt: meta description, then the teaser topped up with body
+    text to 40 words.
+
+    Post:
+        The article or match day.
+{% endcomment %}
+{%- assign excerpt = "" -%}
+{%- assign total_words = 40 -%}
+{%- assign body_text = include.Post.content | strip_html | strip_newlines -%}
+
+{%- if include.Post.meta_description -%}
+    {{ include.Post.meta_description | strip_html | escape }}
+    <br />
+{%- endif -%}
+
+{%- if include.Post.teaser -%}
+    {%- assign excerpt = include.Post.teaser -%}
+    {%- assign teaser_words = include.Post.teaser | strip_html | number_of_words -%}
+    {%- assign extra_words = total_words | minus: teaser_words -%}
+    {%- if extra_words > 0 -%}
+        {%- assign body_excerpt = body_text | split: " " | slice: teaser_words, extra_words | join: " " -%}
+        {%- assign excerpt = excerpt | append: " " | append: body_excerpt -%}
+    {%- endif -%}
+{%- else -%}
+    {%- assign excerpt = body_text | split: " " | slice: 0, total_words | join: " " -%}
+{%- endif -%}
+
+{{ excerpt | strip_html | escape }}…

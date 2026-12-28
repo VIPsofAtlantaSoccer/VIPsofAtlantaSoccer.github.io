@@ -4,6 +4,7 @@
         "Display": "ATLUTD",
         "Class": "category-team-atlutd",
         "Frontpage_Highlight": true,
+        "Hub_URL": "/atlutd/",
         "Categories": [ "ATLUTD" ]
     },
     {
@@ -11,6 +12,7 @@
         "Display": "ATLUTD2",
         "Class": "category-team-atlutd2",
         "Frontpage_Highlight": true,
+        "Hub_URL": "/atlutd2/",
         "Categories": [ "ATLUTD2" ]
     },
     {
@@ -25,6 +27,7 @@
         "Display": "Atlanta City FC",
         "Class": "category-team-nwsl",
         "Frontpage_Highlight": true,
+        "Hub_URL": "/atlanta-city/",
         "Categories": [ "AtlantaNWSL", "Atlanta City" ]
     },
     {

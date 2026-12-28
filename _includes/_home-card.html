@@ -1,0 +1,99 @@
+{% comment %}
+    Displays one article card, as used in the front-page feed and the team hubs.
+
+    Post:
+        The article or match day to display.
+
+    Team_ID:
+        Optional.  Lowercase, hyphenated team ID (e.g. "atlutd") that adds
+        the home-card-<team> class for team coloring.
+{% endcomment %}
+
+{% assign Card_Post = include.Post %}
+
+<div class="row t30 b30 homepage">
+    <div class="small-12 columns">
+
+        <article class="home-card{% if include.Team_ID %} home-card-{{ include.Team_ID }}{% endif %}{% if Card_Post.published == false %} home-card-draft{% endif %}">
+
+            <div class="row">
+
+                <!-- Mobile category row -->
+                <div class="small-12 columns home-card-mobile-categories">
+                    <div class="categories">
+                        {% include _categories.html item=Card_Post %}
+                    </div>
+                </div>
+
+                <!-- Thumbnail column -->
+                <div class="small-12 medium-4 columns home-card-image-column">
+                    {% if Card_Post.hero.file %}
+
+                        {% capture Hero_Image_Source %}
+                            {% include Resolve_Hero_Image.html
+                                Image_File=Card_Post.hero.file
+                            %}
+                        {% endcapture %}
+
+                        {% assign Hero_Image_Source = Hero_Image_Source | strip %}
+
+                        <a href="{{ site.url }}{{ site.baseurl }}{{ Card_Post.url }}" title="{{ Card_Post.title | escape_once }}">
+                            <span class="home-card-thumb-wrap">
+                                <img src="{{ site.url }}{{ site.baseurl }}{{ Hero_Image_Source }}?v={{ site.github.build_revision }}"
+                                    class="home-card-thumb">
+                                {% if Card_Post.published == false %}
+                                <span class="draft-watermark-thumb">DRAFT</span>
+                                {% endif %}
+                            </span>
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Text column -->
+                <div class="small-12 medium-8 columns home-card-text-column">
+                    <div class="categories home-card-desktop-categories">
+                        {% include _categories.html item=Card_Post %}
+                    </div>
+
+                    {% if Card_Post.published == false %}
+                        <div class="home-card-draft-badge">DRAFT</div>
+                    {% endif %}
+
+                    <h4 class="home-card-title">
+                        <a href="{{ site.url }}{{ site.baseurl }}{{ Card_Post.url }}">
+                            {{ Card_Post.title }}
+                        </a>
+                    </h4>
+
+                    <div class="home-card-meta">
+                        {% if Card_Post.author %}
+                        <span class="home-card-author">{{ Card_Post.author }}</span>
+                        {% endif %}
+                        <span class="home-card-separator">·</span>
+                        <span class="home-card-date">
+                            {{ Card_Post.date | date: "%b %-d, %Y" }}
+                        </span>
+                        <span class="home-card-separator">·</span>
+                        {% assign words = Card_Post.content | strip_html | number_of_words %}
+                        {% assign mins = words | divided_by: 225 | at_least: 1 %}
+                        <span class="home-card-reading-time">
+                            {{ mins }} min read
+                        </span>
+                    </div>
+
+                    <p class="home-card-excerpt">
+                        {%- include _card-excerpt.html Post=Card_Post -%}
+                    </p>
+
+                    <p class="home-card-readmore">
+                        <a class="home-card-readmore-link" href="{{ site.url }}{{ site.baseurl }}{{ Card_Post.url }}"
+                            title="Read {{ Card_Post.title | escape_once }}">
+                            Read More &#8250;
+                        </a>
+                    </p>
+                </div>
+            </div><!-- /.row -->
+
+        </article><!-- /.home-card -->
+    </div><!-- /.small-12.columns -->
+</div><!-- /.row -->

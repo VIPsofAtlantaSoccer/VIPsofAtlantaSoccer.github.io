@@ -1,0 +1,39 @@
+{%- comment -%}
+    Writes the data-* attributes Content_Search.js filters on.  Place inside
+    a row's opening tag.
+
+    Post:
+        The article or match day.
+{%- endcomment -%}
+
+{%- assign CS_Post = include.Post -%}
+
+{%- assign CS_Categories = "" -%}
+{%- if CS_Post.categories and CS_Post.categories.size > 0 -%}
+    {%- assign CS_Categories = CS_Post.categories | join: "|" -%}
+{%- endif -%}
+
+{%- assign CS_Opponent_Name = "" -%}
+{%- if CS_Post.opponent_id -%}
+    {%- assign CS_Opponent = site.data.Opponents | where: "ID", CS_Post.opponent_id | first -%}
+    {%- if CS_Opponent and CS_Opponent.Name -%}
+        {%- assign CS_Opponent_Name = CS_Opponent.Name -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- assign CS_Search = CS_Post.title | append: " " -%}
+{%- if CS_Post.meta_description -%}
+    {%- assign CS_Search = CS_Search | append: CS_Post.meta_description | append: " " -%}
+{%- endif -%}
+{%- if CS_Post.teaser -%}
+    {%- assign CS_Search = CS_Search | append: CS_Post.teaser | append: " " -%}
+{%- endif -%}
+{%- assign CS_Body = CS_Post.content | strip_html | strip_newlines -%}
+{%- assign CS_Search = CS_Search | append: CS_Body -%}
+
+ data-categories="{{ CS_Categories | strip | escape_once }}"
+ data-author="{{ CS_Post.author | default: '' | strip | escape_once }}"
+ data-year="{{ CS_Post.date | date: '%Y' }}"
+ data-opponent-name="{{ CS_Opponent_Name | strip | escape_once }}"
+ data-location="{{ CS_Post.location | default: '' | strip | escape_once }}"
+ data-search="{{ CS_Search | strip_html | strip_newlines | strip | escape_once }}"

@@ -2,6 +2,17 @@
   url: "/"
   side: left
 
+- title: Teams
+  url: "/"
+  side: left
+  children:
+    - title: "ATLUTD"
+      url: "/atlutd/"
+    - title: "ATLUTD2"
+      url: "/atlutd2/"
+    - title: "Atlanta City FC"
+      url: "/atlanta-city/"
+
 - title: Authors
   url: "/authors/"
   side: left

@@ -16,15 +16,25 @@
   frontpage-team-highlight-atlanta-nwsl2
 -->
 
+{% assign Hub_Team = site.data.Team_Names | where: "ID", include.Team_ID | first %}
+{% assign Show_Hub_Links = false %}
+{% if Hub_Team.Hub_URL and include.Hide_Hub_Link != true %}
+    {% assign Show_Hub_Links = true %}
+{% endif %}
+
 <div class="frontpage-team-highlight frontpage-team-highlight-{{ include.Team_ID | downcase | replace: '_', '-' }}">
+
+    {% if Show_Hub_Links %}
+        <a class="frontpage-team-highlight-team" href="{{ site.url }}{{ site.baseurl }}{{ Hub_Team.Hub_URL }}">
+    {% else %}
+        <a class="frontpage-team-highlight-team" href="{{ site.url }}{{ site.baseurl }}{{ include.Post.url }}">
+    {% endif %}
+            {{ include.Label | default: include.Team }}
+        </a>
 
     <a class="frontpage-team-highlight-link"
        href="{{ site.url }}{{ site.baseurl }}{{ include.Post.url }}"
        title="{{ include.Post.title | escape_once }}">
-
-        <div class="frontpage-team-highlight-team">
-            {{ include.Team }}
-        </div>
 
         {% if include.Post.hero.file %}
 
@@ -55,8 +65,21 @@
                 {{ include.Post.date | date: "%b %-d, %Y" }}
             </div>
 
+            {% if include.Show_Excerpt %}
+                <p class="frontpage-team-highlight-excerpt">
+                    {%- include _card-excerpt.html Post=include.Post -%}
+                </p>
+            {% endif %}
+
         </div>
 
     </a>
+
+    {% if Show_Hub_Links %}
+        <a class="frontpage-team-highlight-hub-link"
+           href="{{ site.url }}{{ site.baseurl }}{{ Hub_Team.Hub_URL }}">
+            All {{ include.Team }} coverage &rarr;
+        </a>
+    {% endif %}
 
 </div>

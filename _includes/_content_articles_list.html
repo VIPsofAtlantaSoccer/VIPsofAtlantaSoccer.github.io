@@ -1,69 +1,17 @@
 {% assign items = site.content_articles | sort: "date" | reverse %}
 {% assign Home_Card_Teams = site.data.Team_Names | where: "Frontpage_Highlight", true %}
 
-<div class="Articles-Filters" id="Articles_Filters">
-    <div class="Articles-controls">
-
-        <label for="Filter_Category">
-            Category
-            <select id="Filter_Category">
-                <option value="">All</option>
-            </select>
-        </label>
-
-        <label for="Filter_Author">
-            Author
-            <select id="Filter_Author">
-                <option value="">All</option>
-            </select>
-        </label>
-
-        <label for="Filter_Year">
-            Year
-            <select id="Filter_Year">
-                <option value="">All</option>
-            </select>
-        </label>
-
-        <label for="Filter_Search">
-            Search
-            <div class="Articles-search-group">
-                <input id="Filter_Search" type="text" placeholder="Search article text..." />
-                <button type="button" id="Filter_Clear" class="Articles-clear">
-                    Clear
-                </button>
-            </div>
-        </label>
-
-    </div>
-
-    <!-- Hiding the count until we build a sufficient amount of articles
-    <div class="Articles-summary">
-        <span class="Articles-pill">
-            <span id="Articles_Count_Visible">0</span> / <span id="Articles_Count_Total">0</span>
-        </span>
-    </div>
-    -->
-</div>
+{% include _content-search-filters.html
+    Type="articles"
+    Prefix="Articles_Filter"
+    List="#Articles_List"
+    Rows=".Article-Row"
+%}
 
 
 <div id="Articles_List">
 {% for post in items %}
     {% if post.published != false %}
-
-        {%- assign Filter_Author_Name = post.author | default: "" -%}
-
-        {%- comment -%}
-            Category dropdown value:
-            Use the *first* category for now (simple + consistent).
-            If you want "any category matches", we'll switch to data-categories later.
-        {%- endcomment -%}
-        
-        {%- assign Filter_Categories = "" -%}
-        {%- if post.categories and post.categories.size > 0 -%}
-            {%- assign Filter_Categories = post.categories | join: "|" -%}
-        {%- endif -%}
-
 
         {% comment %}
             Examine only the first category assigned to this post.
@@ -91,44 +39,8 @@
         {% endif %}
 
 
-        {%- comment -%}
-            Build the same excerpt text you already show, but also store it for searching.
-        {%- endcomment -%}
-        {%- assign excerpt = "" -%}
-        {%- assign total_words = 40 -%}
-        {%- assign body_text = post.content | strip_html | strip_newlines -%}
-
-        {%- if post.teaser -%}
-            {%- assign excerpt = post.teaser -%}
-            {%- assign teaser_words = post.teaser | strip_html | number_of_words -%}
-            {%- assign extra_words = total_words | minus: teaser_words -%}
-            {%- if extra_words > 0 -%}
-                {%- assign body_excerpt = body_text | split: " " | slice: teaser_words, extra_words | join: " " -%}
-                {%- assign excerpt = excerpt | append: " " | append: body_excerpt -%}
-            {%- endif -%}
-        {%- else -%}
-            {%- assign excerpt = body_text | split: " " | slice: 0, total_words | join: " " -%}
-        {%- endif -%}
-
-        {%- assign Search_Text = post.title | append: " " -%}
-
-        {%- if post.meta_description -%}
-            {%- assign Search_Text = Search_Text | append: post.meta_description | append: " " -%}
-        {%- endif -%}
-
-        {%- if post.teaser -%}
-            {%- assign Search_Text = Search_Text | append: post.teaser | append: " " -%}
-        {%- endif -%}
-
-        {%- assign Full_Body_Text = post.content | strip_html | strip_newlines -%}
-        {%- assign Search_Text = Search_Text | append: Full_Body_Text -%}
-
-
         <div class="row t30 b30 homepage Article-Row"
-             data-categories="{{ Filter_Categories | default: '' | strip | escape_once }}"
-             data-author="{{ Filter_Author_Name | strip | escape_once }}"
-             data-search="{{ Search_Text | strip_html | strip_newlines | strip | escape_once }}"
-             data-year="{{ post.date | date: '%Y' }}">
+             {% include _content-search-data.html Post=post %}>
             <div class="small-12 columns">
                 <article class="home-card{% if Home_Card_Team_ID %} home-card-{{ Home_Card_Team_ID }}{% endif %}">
 
@@ -209,4 +121,4 @@
 {% endfor %}
 </div>
 
-<script src="{{ '/assets/js/Search_Articles.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
+<script src="{{ '/assets/js/Content_Search.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
