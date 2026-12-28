@@ -14,7 +14,6 @@ author: VIPs
 categories:
     - NWSL
     - AtlantaNWSL
-    - NWSL Calendar Change in 2027
 
 # ---------------------------------------------------------------------------
 # Asset Directory
