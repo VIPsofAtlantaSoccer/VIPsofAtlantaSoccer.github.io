@@ -7,7 +7,7 @@ layout: page
 title:       "Travel Series: St. George's Park"
 subheadline: "A morning at the home of England's national teams"
 teaser:      "On a hot August morning, my son trained on the David Beckham pitch, and I was free to wander St. George's Park.  Burton Albion scrimmaged, Monaco worked on set pieces, and Paul Pogba trained on his own."
-date: 2026-12-28 08:00:00 -0400
+date: 2026-12-28 06:00:00 -0400
 
 author: VIPs
 
