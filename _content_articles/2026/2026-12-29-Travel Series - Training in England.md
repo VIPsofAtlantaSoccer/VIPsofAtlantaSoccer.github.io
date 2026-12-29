@@ -7,7 +7,7 @@ layout: page
 title:       "Travel Series: Training in England"
 subheadline: "My son trained with English academy coaches for a week, and came home a different player."
 teaser:      "The drills looked like home.  The coaching, the pressure, and the pickup games on a rooftop pitch outside Old Trafford did not."
-date: 2026-12-29 08:00:00 -0400
+date: 2026-12-29 06:00:00 -0400
 
 author: VIPs
 
