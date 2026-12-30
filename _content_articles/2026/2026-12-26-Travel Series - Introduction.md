@@ -79,13 +79,13 @@ While my son trained, I watched the coaches and paid attention to the academies,
     section_header_description=""
 %}
 
-{% comment %}
-
 {% include Article_Link.html
     file="2026-12-30-Travel Series - Clubs and Communities.md"
     section_header=""
     section_header_description=""
 %}
+
+{% comment %}
 
 {% include Article_Link.html
     file="2026-12-31-Travel Series - Stadium Interiors.md"
