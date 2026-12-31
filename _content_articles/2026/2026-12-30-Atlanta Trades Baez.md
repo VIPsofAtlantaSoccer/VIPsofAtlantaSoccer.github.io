@@ -42,7 +42,7 @@ Báez [joined Atlanta in February](/2026/02/03/atlutd-signs-elías-báez/) from 
 
 When asked about his roster, Miami head coach Kily González said his team needed help at centerback, leftback, and in attack.  Báez fills one of those holes taking a U22 slot for Miami.  He'll be under contract through 27/28 with options for 29/30 and 30/31.
 
-The two clubs made a second deal the same day, with Atlanta sending $3 million in General Allocation Money to Miami for midfielder Yannick Bright.  
+The two clubs made a second deal the same day, with Atlanta sending $3 million in General Allocation Money to Miami for midfielder [Yannick Bright](/2026/12/30/atlanta-acquires-yannick-bright/).  
 
 ---
 ## Atlanta Sells at a Loss
