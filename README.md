@@ -46,6 +46,6 @@ Copyright (c) 2014 Moritz »mo.« Sauer // Phlow.de
 **Articles, photos, and other content** — All rights reserved; do not republish without permission. Some images belong to teams and other sources and are used here with their permission.
 
 ```
-Copyright (c) 2025 VIPs of Atlanta Soccer, except where noted
+Copyright (c) 2017 VIPs of Atlanta Soccer, except where noted
 ```
 
