@@ -58,7 +58,7 @@ While my son trained, I watched the coaches and paid attention to the academies,
 {% include Article_Link.html
     file="2026-12-26-Travel Series - Wolves Academy.md"
     section_header="The England Travel Series"
-    section_header_description="New articles from the trip will be added here as they are published."
+    section_header_description="All seven articles from the trip."
 %}
 
 {% include Article_Link.html
@@ -91,14 +91,10 @@ While my son trained, I watched the coaches and paid attention to the academies,
     section_header_description=""
 %}
 
-{% comment %}
-
 {% include Article_Link.html
     file="2027-01-01-Travel Series - Press Accommodations.md"
     section_header=""
     section_header_description=""
 %}
-
-{% endcomment %}
 
 ---
