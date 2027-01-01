@@ -187,7 +187,7 @@ function Add_Match_To_Season ( Season, Loaded, Config ) {
     const In_Squad = Squad.filter( Member => [ "S", "B", "U" ].includes( Member.Status ) );
     const Lookups = In_Squad.map( Member => ( {
         Id: Member.Id,
-        Pattern: Build_Name_Pattern( Member.Name, Find_Aliases( Config.Player_Aliases, Member.Name ) )
+        Pattern: Build_Name_Pattern( Member.Name, Find_Aliases( Config.Player_Aliases, Member.Name, Config.Team_Name_Metadata, Loaded.Match.Date ) )
     } ) );
 
     for ( const Row of Loaded.Notes_Rows ) {
@@ -447,12 +447,15 @@ function Get_Break_Period ( Date_Text, Config ) {
 //---------------------------------------------------------------------------------------------------------------#
 // Extra names for a player from the aliases file (ex: "Miggy" for Miguel Almirón)
 // The aliases entry is matched to the lineup name by full name, then by last word
+// Only entries with a stint on the team that covers the match date are used
 // Returns an array of names (may be empty)
 //---------------------------------------------------------------------------------------------------------------#
-function Find_Aliases ( Alias_Entries, Name ) {
-    if ( !Array.isArray( Alias_Entries ) || !Alias_Entries.length ) {
+function Find_Aliases ( All_Entries, Name, Team, Match_Date ) {
+    if ( !Array.isArray( All_Entries ) || !All_Entries.length ) {
         return [ ];
     }
+
+    const Alias_Entries = All_Entries.filter( Item => Has_Stint_On( Item, Team, Match_Date ) );
 
     const Key = Normalize_Text( Name );
     const Last_Word = Key.split( " " ).pop( );
@@ -461,6 +464,26 @@ function Find_Aliases ( Alias_Entries, Name ) {
                || Alias_Entries.find( Item => Normalize_Text( Item.Name ).split( " " ).pop( ) === Last_Word );
 
     return Entry && Entry.Lookups ? Entry.Lookups.split( "|" ).map( Normalize_Text ).filter( Boolean ) : [ ];
+}
+
+
+//---------------------------------------------------------------------------------------------------------------#
+// Check whether a Players.yml entry has a stint on a team that covers a date (YYYY-MM-DD)
+// Blank Joined or Left means no limit
+// Returns true or false
+//---------------------------------------------------------------------------------------------------------------#
+function Has_Stint_On ( Entry, Team, Date_Value ) {
+    const Stints = Array.isArray( Entry.Stints ) ? Entry.Stints : [ ];
+    const Team_Key = String( Team || "" ).trim( ).toLowerCase( );
+
+    return Stints.some( Stint => {
+        const Joined = String( Stint.Joined || "" ).trim( );
+        const Left = String( Stint.Left || "" ).trim( );
+
+        return String( Stint.Team || "" ).trim( ).toLowerCase( ) === Team_Key
+            && ( !Date_Value || !Joined || Joined <= Date_Value )
+            && ( !Date_Value || !Left || Date_Value <= Left );
+    } );
 }
 
 

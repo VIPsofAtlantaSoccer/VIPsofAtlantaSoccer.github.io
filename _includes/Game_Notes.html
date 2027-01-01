@@ -1,7 +1,14 @@
-<div class="GameNotes" id="GameNotes" data-csv="{{ include.csv }}">
+{%- comment -%}
+- csv  : path to Game_Notes.csv
+- team : optional - team whose players are counted (default: the page's first category)   ex: ATLUTD
+{%- endcomment -%}
+<div class="GameNotes" id="GameNotes"
+     data-csv="{{ include.csv }}"
+     data-team="{{ include.team | default: page.categories.first }}"
+     data-date="{{ page.date | date: '%Y-%m-%d' }}">
 
     <script>
-        window.Game_Notes_Players = {{ site.data.Game_Notes_Players | jsonify }};
+        window.Game_Notes_Players = {{ site.data.Players | jsonify }};
     </script>
 
     <div class="GameNotes-Intro">

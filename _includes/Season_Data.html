@@ -14,8 +14,9 @@ Parameters
 - break_label        : optional - label for the dashed break line               ex: World Cup break
 - count_label        : optional - the word for what is counted, used in chart labels (default Notes)
                        ex: Impressions
-- player_aliases     : optional - _data file with extra names used in the notes, as [ { Name, Lookups } ]
-                       ex: Game_Notes_Players   (Lookups: "miguel|miggy|almirón")
+- player_aliases     : optional - _data file with extra names used in the notes, as [ { Name, Lookups, Stints } ]
+                       ex: Players   (Lookups: "miguel|miggy|almirón")
+                       Only entries with a stint on team_name_metadata covering the match date are used
 ---------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 

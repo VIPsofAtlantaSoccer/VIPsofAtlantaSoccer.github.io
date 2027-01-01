@@ -1,7 +1,8 @@
 //---------------------------------------------------------------------------------------------------------------#
 // Game Notes charts + filtering
 // - Reads Game_Notes.csv from the same page directory
-// - Uses window.Game_Notes_Players from Jekyll _data/Game_Notes_Players.json
+// - Uses window.Game_Notes_Players from Jekyll _data/Players.yml
+// - Counts a player only when one of his stints matches the page team and covers the note date
 // - Builds 1st Half and 2nd Half player involvement charts
 // - Player list buttons filter the notes table
 //---------------------------------------------------------------------------------------------------------------#
@@ -24,6 +25,8 @@ async function Initialize_Game_Notes( ) {
 
     const Csv_Path = Game_Notes_Element.dataset.csv;
     const Players_Data = window.Game_Notes_Players || [];
+    const Page_Team = Game_Notes_Element.dataset.team || "";
+    const Page_Date = Game_Notes_Element.dataset.date || "";
 
     if ( !Csv_Path ) {
         console.error( "Game_Notes.csv path was not found." );
@@ -32,8 +35,8 @@ async function Initialize_Game_Notes( ) {
 
     try {
         const Csv_Text = await Fetch_Text( Csv_Path );
-        const Notes_Rows = Parse_Game_Notes_Csv( Csv_Text );
-        const Players = Prepare_Player_Lookups( Players_Data );
+        const Notes_Rows = Parse_Game_Notes_Csv( Csv_Text, Page_Date );
+        const Players = Prepare_Player_Lookups( Players_Data, Page_Team );
         const Game_Data = Build_Game_Notes_Data( Notes_Rows, Players );
 
         Render_Game_Notes_Charts( Game_Data );
@@ -73,7 +76,7 @@ async function Fetch_Text ( File_Path ) {
 // Parse the CSV text into note rows
 // Returns an array of row objects
 //---------------------------------------------------------------------------------------------------------------#
-function Parse_Game_Notes_Csv ( Csv_Text ) {
+function Parse_Game_Notes_Csv ( Csv_Text, Page_Date ) {
     const Parsed_Result = Papa.parse(
         Csv_Text,
         {
@@ -98,7 +101,8 @@ function Parse_Game_Notes_Csv ( Csv_Text ) {
             Game_Phase: Game_Phase_Value,
             Minute: Get_Row_Value( Row, "Minute" ),
             Post: Get_Row_Value( Row, "Post" ),
-            Post_Normalized: Normalize_Text( Get_Row_Value( Row, "Post" ) )
+            Post_Normalized: Normalize_Text( Get_Row_Value( Row, "Post" ) ),
+            Note_Date: Parse_Timestamp_Date( Get_Row_Value( Row, "Timestamp" ) ) || Page_Date
         };
 
         Notes_Rows.push( Note_Row );
@@ -127,13 +131,19 @@ function Get_Row_Value ( Row, Column_Name ) {
 
 //---------------------------------------------------------------------------------------------------------------#
 // Prepare player lookups from the JSON file
-// Returns an array of player objects with split lookups
+// Keeps only players with at least one stint on the page team (all players when no team is given)
+// Returns an array of player objects with split lookups and their stints on that team
 //---------------------------------------------------------------------------------------------------------------#
-function Prepare_Player_Lookups ( Players_Data ) {
+function Prepare_Player_Lookups ( Players_Data, Page_Team ) {
     const Players = [];
 
     for ( let Player_Index = 0; Player_Index < Players_Data.length; Player_Index++ ) {
         const Player_Row = Players_Data[ Player_Index ];
+        const Team_Stints = Get_Team_Stints( Player_Row, Page_Team );
+
+        if ( !Team_Stints.length ) {
+            continue;
+        }
 
         const Lookup_List = String( Player_Row.Lookups || "" )
             .split( "|" )
@@ -151,7 +161,8 @@ function Prepare_Player_Lookups ( Players_Data ) {
         Players.push(
             {
                 Name: String( Player_Row.Name || "" ).trim( ),
-                Lookups: Lookup_List
+                Lookups: Lookup_List,
+                Stints: Team_Stints
             }
         );
     }
@@ -212,6 +223,10 @@ function Build_Game_Notes_Data ( Notes_Rows, Players ) {
 //---------------------------------------------------------------------------------------------------------------#
 function Note_Row_Matches_Player ( Note_Row, Player ) {
     const Note_Text = Note_Row.Post_Normalized;
+
+    if ( !Stint_Covers_Date( Player.Stints, Note_Row.Note_Date ) ) {
+        return false;
+    }
 
     for ( let Lookup_Index = 0; Lookup_Index < Player.Lookups.length; Lookup_Index++ ) {
         const Lookup_Value = Player.Lookups[ Lookup_Index ];
@@ -484,7 +499,9 @@ function Apply_Player_Filter ( Player_Name, Notes_Rows ) {
 //---------------------------------------------------------------------------------------------------------------#
 function Find_Player_Definition ( Player_Name ) {
     const Players_Data = window.Game_Notes_Players || [];
-    const Players = Prepare_Player_Lookups( Players_Data );
+    const Game_Notes_Element = document.getElementById( "GameNotes" );
+    const Page_Team = Game_Notes_Element ? Game_Notes_Element.dataset.team || "" : "";
+    const Players = Prepare_Player_Lookups( Players_Data, Page_Team );
 
     for ( let Player_Index = 0; Player_Index < Players.length; Player_Index++ ) {
         if ( Players[ Player_Index ].Name === Player_Name ) {
@@ -664,4 +681,59 @@ function Set_Selected_Player_Button ( Player_Name ) {
             Player_Button.classList.remove( "is-selected" );
         }
     }
+}
+
+
+//---------------------------------------------------------------------------------------------------------------#
+// A player's stints on one team (all stints when no team is given)
+// Returns an array of { Team, Joined, Left }
+//---------------------------------------------------------------------------------------------------------------#
+function Get_Team_Stints ( Player_Row, Team ) {
+    const Stints = Array.isArray( Player_Row.Stints ) ? Player_Row.Stints : [];
+    const Team_Key = String( Team || "" ).trim( ).toLowerCase( );
+
+    if ( !Team_Key ) {
+        return Stints;
+    }
+
+    return Stints.filter(
+        function ( Stint ) {
+            return String( Stint.Team || "" ).trim( ).toLowerCase( ) === Team_Key;
+        }
+    );
+}
+
+
+//---------------------------------------------------------------------------------------------------------------#
+// Check whether any stint covers a date (YYYY-MM-DD). Blank Joined or Left means no limit.
+// Returns true or false (true when no date is known)
+//---------------------------------------------------------------------------------------------------------------#
+function Stint_Covers_Date ( Stints, Date_Value ) {
+    if ( !Date_Value ) {
+        return Stints.length > 0;
+    }
+
+    return Stints.some(
+        function ( Stint ) {
+            const Joined = String( Stint.Joined || "" ).trim( );
+            const Left = String( Stint.Left || "" ).trim( );
+
+            return ( !Joined || Joined <= Date_Value ) && ( !Left || Date_Value <= Left );
+        }
+    );
+}
+
+
+//---------------------------------------------------------------------------------------------------------------#
+// Turn a notes Timestamp into a date
+// Returns YYYY-MM-DD, ex: "10/17/2026 12:44:21" -> "2026-10-17", or "" when it can't be read
+//---------------------------------------------------------------------------------------------------------------#
+function Parse_Timestamp_Date ( Timestamp_Value ) {
+    const Match = String( Timestamp_Value || "" ).trim( ).match( /^(\d{1,2})\/(\d{1,2})\/(\d{4})/ );
+
+    if ( !Match ) {
+        return "";
+    }
+
+    return `${Match[ 3 ]}-${Match[ 1 ].padStart( 2, "0" )}-${Match[ 2 ].padStart( 2, "0" )}`;
 }

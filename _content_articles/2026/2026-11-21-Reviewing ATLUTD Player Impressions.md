@@ -48,7 +48,7 @@ Doing this allows me to perform some analytics across the season.  My compiled n
    break_stop="2026-07-16"
    break_label="World Cup Break"
    count_label="Impressions"
-   player_aliases="Game_Notes_Players"
+   player_aliases="Players"
 %}
 
 ---

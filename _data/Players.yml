@@ -1,0 +1,205 @@
+# ---------------------------------------------------------------------------------------------------------------
+# Players - names used to find players in Game_Notes.csv
+# Used by Game_Notes.html (match day pages) and Season_Data.html (season review articles)
+#
+# Name     : full name, as it appears in the lineup            ex: "Miguel Almirón"
+# Lookups  : names used in the notes, split by |               ex: "miguel|miggy|almirón"
+#            A lookup with a space matches the exact phrase    ex: "latte lath"
+# Stints   : one line per team, and one per return to a team
+#   Team   : the page's first category                         ex: ATLUTD, ATLUTD2, ATLUTD Academy, Atlanta City
+#   Joined : first day with the team, "YYYY-MM-DD"             ex: "2026-02-03"
+#   Left   : last day with the team, "YYYY-MM-DD"              ex: "2026-12-30"
+#            Leave Joined blank ("") if he was here before the notes started
+#            Leave Left blank ("") if he is still on the team
+#
+# A player is counted only when a stint matches the page's team and covers the note's date.
+# Keep dates in quotes.  Order of players does not matter.
+#
+# Example - two teams at the same time:
+# - Name: "Will Reilly"
+#   Lookups: "Reilly"
+#   Stints:
+#     - { Team: "ATLUTD2", Joined: "2024-03-01", Left: "" }
+#     - { Team: "ATLUTD",  Joined: "2025-02-15", Left: "" }
+#
+# Example - left and came back:
+#     - { Team: "ATLUTD", Joined: "2019-01-10", Left: "2021-06-30" }
+#     - { Team: "ATLUTD", Joined: "2024-07-01", Left: "" }
+# ---------------------------------------------------------------------------------------------------------------
+
+- Name: "Adrian Gill"
+  Lookups: "Adrian|Gill"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-01-27", Left: "" }
+
+- Name: "Alexey Miranchuk"
+  Lookups: "Alexey|Miranchuk"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-07-30", Left: "" }
+
+- Name: "Steven Alzate"
+  Lookups: "Steven|Alzate"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-08-04", Left: "" }
+
+- Name: "Pedro Amador"
+  Lookups: "Pedro|Amador"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-07-01", Left: "2026-07-30" }
+
+- Name: "Elías Báez"
+  Lookups: "Elías|Báez"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-02-03", Left: "2026-12-30" }
+
+- Name: "Juan Berrocal"
+  Lookups: "Berrocal"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-07-25", Left: "2026-06-30" }
+
+- Name: "Luke Brennan"
+  Lookups: "luke|brennan"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-01-01", Left: "" }
+
+- Name: "Cayman Togashi"
+  Lookups: "cayman|togashi"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-01-08", Left: "2026-12-31" }
+
+- Name: "Chong-Qui"
+  Lookups: "DCQ|Chong-Qui"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-04-04", Left: "" }
+    - { Team: "ATLUTD2", Joined: "2025-04-04", Left: "" }
+    - { Team: "ATLUTD Academy", Joined: "2024-12-18", Left: "" }
+
+- Name: "Jay Fortune"
+  Lookups: "Fortune"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2021-08-27", Left: "" }
+
+- Name: "Ronald Hernández"
+  Lookups: "Hernández"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2021-02-18", Left: "2026-09-02" }
+
+- Name: "Jayden Hibbert"
+  Lookups: "Jayden|Hibbert"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2023-12-20", Left: "" }
+
+- Name: "Tomás Jacob"
+  Lookups: "Tomás|Jacob"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-12-30", Left: "" }
+
+- Name: "Emmanuel Latte Lath"
+  Lookups: "latte lath|ell"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-02-04", Left: "" }
+
+- Name: "Matías Galarza"
+  Lookups: "galarza"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-03-02", Left: "2026-06-30" }
+
+- Name: "Saba Lobjanidze"
+  Lookups: "Saba|Lobjanidze"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2023-08-02", Left: "2026-07-01" }
+
+- Name: "Stian Gregersen"
+  Lookups: "Stian|Gregersen"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-01-11", Left: "2026-08-27" }
+
+- Name: "Lucas Hoyos"
+  Lookups: "Hoyos"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-12-23", Left: "" }
+
+- Name: "Miguel Almirón"
+  Lookups: "miguel|miggy|almirón"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2016-12-05", Left: "2019-01-31" }
+    - { Team: "ATLUTD", Joined: "2025-01-30", Left: "" }
+
+- Name: "Enea Mihaj"
+  Lookups: "Enea|Mihaj"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-07-02", Left: "" }
+
+- Name: "Tristan Muyumba"
+  Lookups: "Tristan|Muyumba"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2023-07-06", Left: "" }
+
+- Name: "Fafà Picault"
+  Lookups: "Fafà|Picault"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-02-17", Left: "2026-11-25" }
+
+- Name: "Sérgio Santos"
+  Lookups: "Santos"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-02-18", Left: "2026-11-25" }
+
+- Name: "Cooper Sanchez"
+  Lookups: "Cooper|Sanchez"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-07-02", Left: "" }
+
+- Name: "Matt Edwards"
+  Lookups: "Matt|Edwards"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2023-12-22", Left: "" }
+
+- Name: "Will Reilly"
+  Lookups: "Reilly"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2024-12-20", Left: "" }
+
+- Name: "Júnior Alonso"
+  Lookups: "Júnior|Alonso"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-07-13", Left: "" }
+
+- Name: "Paulo Díaz"
+  Lookups: "Díaz"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-07-14", Left: "" }
+
+- Name: "Santiago Pita"
+  Lookups: "Pita"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2025-01-24", Left: "" }
+
+- Name: "Breel Embolo"
+  Lookups: "Breel|Embolo"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-08-23", Left: "" }
+
+- Name: "Mauricio Amaro"
+  Lookups: "Mauricio|Amaro"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-08-07", Left: "" }
+
+- Name: "Giuliano Galoppo"
+  Lookups: "Giuliano|Galoppo"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-09-02", Left: "" }
+
+- Name: "Daniel Chica"
+  Lookups: "Chica"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-09-26", Left: "2026-09-26" }
+    - { Team: "ATLUTD", Joined: "2026-12-17", Left: "" }
+    - { Team: "ATLUTD2", Joined: "2025-12-17", Left: "" }
+
+- Name: "Cameron Dunbar"
+  Lookups: "Dunbar"
+  Stints:
+    - { Team: "ATLUTD", Joined: "2026-09-26", Left: "2026-09-26" }
+    - { Team: "ATLUTD", Joined: "2026-12-10", Left: "" }
+    - { Team: "ATLUTD2", Joined: "2025-12-17", Left: "" }
